@@ -1934,7 +1934,7 @@
                 <span>TYPH WALLET</span>
             </div>
             <div id="network-header-btn">
-    <a href="https://typh-xchain.site/network.html" target="_blank" rel="noopener noreferrer" title="Réseau TYPH">
+    <a href="https://typhwallet.com/network.html" target="_blank" rel="noopener noreferrer" title="Réseau TYPH">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="gradNetwork" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2123,7 +2123,7 @@
             <div id="affiliate-card" class="affiliate-card" style="display: none;">
                 <div class="affiliate-title"><i class="fas fa-link"></i> Votre lien de parrainage</div>
                 <div class="affiliate-link-container">
-                    <span class="affiliate-link" id="affiliate-link">https://typh-xchain.site/?ref=...</span>
+                    <span class="affiliate-link" id="affiliate-link">https://typhwallet.com/?ref=...</span>
                     <button class="btn-copy-affiliate" onclick="copierLienAffiliation()"><i class="fas fa-copy"></i> Copier</button>
                 </div>
                 <div class="affiliate-stats">
@@ -3494,7 +3494,7 @@
 
     function ouvrirRetraitDirect() {
         fermerModalRetraitOptions();
-        window.open('https://typh-xchain.site/retrait.html', '_blank');
+        window.open('https://typhwallet.com/retrait.html', '_blank');
     }
 
     async function renvoyerEmailDepuisAccueil() {
@@ -4998,7 +4998,7 @@
         }
         if(affiliateCard) affiliateCard.style.display = 'block';
         const refCode = utilisateurCourant.id || monUid.substring(0,8);
-        urlParrainage = `https://typh-xchain.site/?ref=${refCode}`;
+        urlParrainage = `https://typhwallet.com/?ref=${refCode}`;
         const linkSpan = document.getElementById('affiliate-link');
         if(linkSpan) linkSpan.textContent = urlParrainage;
         const countSpan = document.getElementById('affiliate-count');
