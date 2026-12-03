@@ -6196,18 +6196,8 @@ const demande = {
         const demandeSansImage = Object.assign({}, demande);
         delete demandeSansImage.imagePreuve;
         demandesEnEnvoi.add(demandeId);
-        const envoi = (async () => {
-            const refDemande = database.ref(`donnees/demandes/${demandeId}`);
-            if (!imagePreuveEnvoi) { await refDemande.set(demande); return; }
-            try {
-                // La demande arrive tout de suite, la photo (lourde) suit séparément
-                await refDemande.set(demandeSansImage);
-                await refDemande.child('imagePreuve').set(imagePreuveEnvoi);
-            } catch (erreurDeuxTemps) {
-                // Repli : ancien envoi en un seul bloc
-                await refDemande.set(demande);
-            }
-        })();
+        // Envoi en un seul bloc : l'administrateur reçoit la demande ET la photo ensemble
+        const envoi = (async () => { await database.ref(`donnees/demandes/${demandeId}`).set(demande); })();
         if(!donnees.demandes) donnees.demandes = {};
         donnees.demandes[demandeId] = Object.assign({}, demandeSansImage);
         try { ouvrirModalSucces(demande); } catch(erreurAffichage) { console.error('Erreur affichage reçu:', erreurAffichage); }
