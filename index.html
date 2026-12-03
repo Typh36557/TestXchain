@@ -3391,11 +3391,7 @@
                 errDiv.classList.add('show'); return;
             }
         } else { contact = 'VERS SOLDE'; }
-        if(toursGratuits > 0) {
-            toursGratuits--;
-            await database.ref(`donnees/utilisateurs/${monUid}/toursGratuits`).set(toursGratuits);
-            mettreAJourAffichageAffiliation();
-        }
+        // Le tour gratuit a déjà été consommé au lancement de la roue
         const demandeId = genererIDStable(utilisateurCourant.email, 'BONUS-'+Date.now());
         const demande = {
             id: demandeId, type: 'BONUS', date: new Date().toISOString(),
@@ -3439,11 +3435,7 @@
             `;
             return;
         }
-        if(toursGratuits > 0) {
-            toursGratuits--;
-            await database.ref(`donnees/utilisateurs/${monUid}/toursGratuits`).set(toursGratuits);
-            mettreAJourAffichageAffiliation();
-        }
+        // Le tour gratuit a déjà été consommé au lancement de la roue
         const demandeId = genererIDStable(utilisateurCourant.email, 'BONUS-AUTO-'+Date.now());
         const demande = {
             id: demandeId, type: 'BONUS', date: new Date().toISOString(),
@@ -6632,7 +6624,7 @@ const demande = {
             d.userID === monUid && d.type === 'BONUS' && 
             new Date(d.date).toLocaleDateString('fr-FR') === aujourdhui
        
-        ) || !!(utilisateurCourant && utilisateurCourant.derniereRoue === aujourdhui);
+        ) || aJoueRoueAujourdhui();
         const aTourGratuit = toursGratuits > 0;
         if((aTransactionAujourdhui || aTourGratuit) && !aJoueAujourdhui) {
             btnRoue.disabled = false;
@@ -6741,7 +6733,7 @@ const demande = {
             d.userID === monUid && d.type === 'BONUS' && 
             new Date(d.date).toLocaleDateString('fr-FR') === aujourdhui
        
-        ) || !!(utilisateurCourant && utilisateurCourant.derniereRoue === aujourdhui);
+        ) || aJoueRoueAujourdhui();
         const aTourGratuit = toursGratuits > 0;
         if(!aTransactionAujourdhui && !aTourGratuit) {
             alert('Vous devez avoir une transaction confirmée aujourd\'hui ou un tour gratuit pour jouer à la roue !');
@@ -6765,6 +6757,7 @@ const demande = {
         lotGagneInfo = null;
         document.getElementById('input-bonus-contact').value = '';
         document.getElementById('erreur-bonus').classList.remove('show');
+        verifierAccesBonus();
     }
 
     function tournerRoue() {
@@ -6782,6 +6775,7 @@ const demande = {
             document.getElementById('btn-fermer-roue').style.display = 'block';
             return;
         }
+        consommerTourRoue();
         const rand = Math.random() * 100;
         let sommeProb = 0;
         let indexGagnant = lotsRoue.length - 1;
@@ -6802,6 +6796,30 @@ const demande = {
         setTimeout(() => { afficherResultatRoue(); }, 4500);
     }
 
+    function aJoueRoueAujourdhui() {
+        const aujourdhui = new Date().toLocaleDateString('fr-FR');
+        if (utilisateurCourant && utilisateurCourant.derniereRoue === aujourdhui) return true;
+        try { return !!monUid && localStorage.getItem('roueJouee_' + monUid) === aujourdhui; } catch (e) { return false; }
+    }
+
+    // Le tour est consommé dès le lancement de la roue (fermer la fenêtre ne permet plus de rejouer)
+    function consommerTourRoue() {
+        const aujourdhui = new Date().toLocaleDateString('fr-FR');
+        if (utilisateurCourant) utilisateurCourant.derniereRoue = aujourdhui;
+        try { if (monUid) localStorage.setItem('roueJouee_' + monUid, aujourdhui); } catch (e) {}
+        if (monUid) {
+            database.ref(`donnees/utilisateurs/${monUid}/derniereRoue`).set(aujourdhui)
+                .catch(e => console.warn('Enregistrement du jeu du jour impossible:', e));
+            if (toursGratuits > 0) {
+                toursGratuits--;
+                database.ref(`donnees/utilisateurs/${monUid}/toursGratuits`).set(toursGratuits)
+                    .catch(e => console.warn('Mise à jour du tour gratuit impossible:', e));
+                mettreAJourAffichageAffiliation();
+            }
+        }
+        verifierAccesBonus();
+    }
+
     function estLotMerci(lot) {
         if (!lot) return false;
         const nom = String(lot.nom || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -6810,7 +6828,6 @@ const demande = {
 
     async function terminerTourSansBonus() {
         const lotRef = lotGagneInfo;
-        const aujourdhui = new Date().toLocaleDateString('fr-FR');
         const texteRes = document.getElementById('texte-resultat');
         const texteInstr = document.getElementById('texte-instruction-bonus');
         if (texteRes) { texteRes.textContent = 'Merci de votre fidélité'; texteRes.style.color = 'var(--success)'; }
@@ -6820,19 +6837,6 @@ const demande = {
         const btnReclamer = document.getElementById('btn-reclamer-bonus'); if (btnReclamer) btnReclamer.style.display = 'none';
         const autoMsg = document.getElementById('bonus-auto-message'); if (autoMsg) autoMsg.style.display = 'none';
         const btnFermer = document.getElementById('btn-fermer-roue'); if (btnFermer) btnFermer.style.display = 'block';
-        // Enregistre le jeu du jour (la roue reste fermée jusqu'à demain)
-        if (utilisateurCourant) utilisateurCourant.derniereRoue = aujourdhui;
-        if (monUid) {
-            try { await database.ref(`donnees/utilisateurs/${monUid}/derniereRoue`).set(aujourdhui); }
-            catch (e) { console.warn('Enregistrement du jeu du jour impossible:', e); }
-            try {
-                if (toursGratuits > 0) {
-                    toursGratuits--;
-                    await database.ref(`donnees/utilisateurs/${monUid}/toursGratuits`).set(toursGratuits);
-                    mettreAJourAffichageAffiliation();
-                }
-            } catch (e) { console.warn('Mise à jour du tour gratuit impossible:', e); }
-        }
         verifierAccesBonus();
         setTimeout(() => {
             if (lotGagneInfo === lotRef) fermerModalRoue();
