@@ -52,6 +52,47 @@
 #profil-section .numero-item,#profil-section .adresse-item{background:var(--primary);border:none;border-radius:20px}
 #profil-section .info-message{background:rgba(255,255,255,.05);border-radius:18px}
 </style>
+<style id="depot-retrait-theme-style">
+/* ===== DEPOT / RETRAIT : style professionnel (limité à #achat-section et #vente-section) ===== */
+#achat-section>.card,#vente-section>.card{background:var(--bg-card);border:1px solid rgba(59,130,246,.18);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:24px 20px}
+#achat-section .card-title,#vente-section .card-title{font-size:1.35rem;font-weight:800;letter-spacing:-.3px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+#achat-section .card-title i,#vente-section .card-title i{width:40px;height:40px;border-radius:50%;background:var(--primary-light);color:var(--accent-light);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+#achat-section .form-group,#vente-section .form-group{margin-bottom:18px}
+#achat-section .form-label,#vente-section .form-label{font-size:.72rem;font-weight:700;letter-spacing:.8px;color:var(--text-secondary);margin-bottom:8px}
+#achat-section .form-label i,#vente-section .form-label i{color:var(--accent-light);margin-right:4px;width:14px;text-align:center}
+#achat-section .input-wrapper,#vente-section .input-wrapper{background:var(--bg-dark);border:1px solid rgba(148,163,184,.22);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+#achat-section .input-wrapper:focus-within,#vente-section .input-wrapper:focus-within{transform:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+#achat-section .input-wrapper input,#vente-section .input-wrapper input,#achat-section .input-wrapper select,#vente-section .input-wrapper select{padding:15px 16px;font-size:1rem;border-radius:16px;min-width:0}
+#achat-section .input-wrapper input[type=number],#vente-section .input-wrapper input[type=number]{font-weight:700;font-size:1.1rem}
+#achat-section .input-wrapper select,#vente-section .input-wrapper select{-webkit-appearance:none;appearance:none;padding-right:42px;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 16px center}
+#achat-section .limite-info,#vente-section .limite-info{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);border-radius:16px;padding:14px 16px}
+#achat-section .limite-valeur,#vente-section .limite-valeur{font-weight:700;color:var(--accent-light)}
+#achat-section .estimated-value,#vente-section .estimated-value{background:linear-gradient(135deg,#16397a 0%,#0f1f44 100%);border:1px solid rgba(96,165,250,.3);border-radius:20px;padding:20px 16px;margin:22px 0}
+#achat-section .estimated-label,#vente-section .estimated-label{display:block;font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#BFDBFE;margin-bottom:6px}
+#achat-section .estimated-amount,#vente-section .estimated-amount{margin-left:0;font-size:1.9rem;font-weight:800;color:var(--white)}
+#achat-section .btn-success,#vente-section .btn-success{border-radius:16px;padding:16px 24px;font-size:1.02rem;letter-spacing:.3px;box-shadow:0 8px 20px rgba(16,185,129,.25)}
+#achat-section .frais-special,#vente-section .frais-special{border-radius:14px}
+#achat-section .info-message,#vente-section .info-message{border-radius:14px}
+/* ===== Sélecteur de crypto avec logo à droite ===== */
+.input-wrapper.cp-wrap{display:block;position:relative}
+#achat-section .input-wrapper.cp-wrap:focus-within,#vente-section .input-wrapper.cp-wrap:focus-within{transform:none}
+.input-wrapper.cp-wrap.open{z-index:200}
+.cp{position:relative;width:100%}
+.cp-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 16px;cursor:pointer;min-height:56px;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.cp-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.cp-sym{font-weight:700;color:var(--white);font-size:1rem}
+.cp-name{font-size:.75rem;color:var(--text-secondary)}
+.cp-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cp-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--primary-light);flex-shrink:0;display:block}
+.cp-chev{color:var(--text-secondary);font-size:.8rem;transition:transform .2s}
+.cp-wrap.open .cp-chev{transform:rotate(180deg)}
+.cp-list{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);background:var(--bg-card);border:1px solid rgba(96,165,250,.35);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.55);max-height:300px;overflow-y:auto;padding:6px;z-index:300;-webkit-overflow-scrolling:touch}
+.cp-wrap.open .cp-list{display:block}
+.cp-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cp-item:hover{background:var(--primary-light)}
+.cp-item.on{background:rgba(59,130,246,.18)}
+.cp-empty{padding:14px;text-align:center;color:var(--text-secondary);font-size:.85rem}
+</style>
 </head>
 <body>
 <div id="loading-overlay" class="active">
@@ -973,6 +1014,126 @@ Code parrain enregistré.`:"")),setTimeout(()=>showAuthModal(),1e3)}catch(s){con
     }
     afficherEntete();
   }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script id="crypto-picker-script">
+(function(){
+  var CDN = "https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/";
+  var NOMS = {USDT:"Tether",BTC:"Bitcoin",ETH:"Ethereum",BNB:"BNB",LTC:"Litecoin",SOL:"Solana",TRX:"TRON",DOGE:"Dogecoin",MATIC:"Polygon",POL:"Polygon",SUI:"Sui",XRP:"XRP",USDC:"USD Coin",GRAM:"Gram"};
+  var COULEURS = {USDT:"#26A17B",BTC:"#F7931A",ETH:"#627EEA",BNB:"#F0B90B",LTC:"#345D9D",SOL:"#9945FF",TRX:"#EB0029",DOGE:"#C2A633",MATIC:"#8247E5",POL:"#8247E5",SUI:"#4DA2FF",XRP:"#23292F",USDC:"#2775CA",GRAM:"#1F9BEA"};
+  var SANS_CDN = {SUI:1,GRAM:1};
+  function pastille(sym){
+    var c = COULEURS[sym] || "#3B82F6";
+    var t = String(sym).charAt(0).toUpperCase();
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='" + c + "'/><text x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='#fff' text-anchor='middle'>" + t + "</text></svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  function logo(sym){
+    var img = document.createElement("img");
+    img.className = "cp-logo";
+    img.alt = sym;
+    img.width = 34; img.height = 34;
+    if(SANS_CDN[sym]){ img.src = pastille(sym); return img; }
+    img.onerror = function(){ img.onerror = null; img.src = pastille(sym); };
+    img.src = CDN + String(sym).toLowerCase() + ".svg";
+    return img;
+  }
+  function ligne(sym, texte){
+    var t = document.createElement("div"); t.className = "cp-txt";
+    var a = document.createElement("span"); a.className = "cp-sym"; a.textContent = texte || sym;
+    var b = document.createElement("span"); b.className = "cp-name"; b.textContent = NOMS[sym] || "";
+    t.appendChild(a); if(NOMS[sym]) t.appendChild(b);
+    return t;
+  }
+  var tous = [];
+  function fermerTout(except){
+    tous.forEach(function(p){ if(p.wrap !== except) p.wrap.classList.remove("open"); });
+  }
+  function monter(id){
+    var sel = document.getElementById(id);
+    if(!sel || sel.dataset.cp) return;
+    sel.dataset.cp = "1";
+    var wrap = sel.parentElement;
+    wrap.classList.add("cp-wrap");
+    var box = document.createElement("div"); box.className = "cp";
+    var btn = document.createElement("div"); btn.className = "cp-btn"; btn.tabIndex = 0;
+    btn.setAttribute("role", "button"); btn.setAttribute("aria-haspopup", "listbox");
+    var list = document.createElement("div"); list.className = "cp-list"; list.setAttribute("role", "listbox");
+    box.appendChild(btn); box.appendChild(list);
+    wrap.appendChild(box);
+    sel.style.display = "none";
+    var dernier = null, nbOptions = -1;
+
+    function rendreBouton(){
+      btn.innerHTML = "";
+      var o = sel.options[sel.selectedIndex];
+      if(!o || !o.value){
+        var vide = document.createElement("div"); vide.className = "cp-txt";
+        var s = document.createElement("span"); s.className = "cp-sym"; s.textContent = "Aucune crypto";
+        vide.appendChild(s); btn.appendChild(vide); return;
+      }
+      btn.appendChild(ligne(o.value, o.textContent));
+      var r = document.createElement("div"); r.className = "cp-right";
+      r.appendChild(logo(o.value));
+      var ch = document.createElement("i"); ch.className = "fas fa-chevron-down cp-chev";
+      r.appendChild(ch);
+      btn.appendChild(r);
+    }
+    function rendreListe(){
+      list.innerHTML = "";
+      var n = 0;
+      Array.prototype.forEach.call(sel.options, function(o){
+        if(!o.value) return;
+        n++;
+        var it = document.createElement("div");
+        it.className = "cp-item" + (o.value === sel.value ? " on" : "");
+        it.setAttribute("role", "option");
+        it.appendChild(ligne(o.value, o.textContent));
+        it.appendChild(logo(o.value));
+        it.addEventListener("click", function(e){
+          e.stopPropagation();
+          wrap.classList.remove("open");
+          if(sel.value !== o.value){
+            sel.value = o.value;
+            sel.dispatchEvent(new Event("change", {bubbles: true}));
+          }
+          sync(true);
+        });
+        list.appendChild(it);
+      });
+      if(!n){
+        var e = document.createElement("div"); e.className = "cp-empty"; e.textContent = "Aucune crypto disponible";
+        list.appendChild(e);
+      }
+    }
+    function sync(force){
+      var n = sel.options.length;
+      if(force || sel.value !== dernier || n !== nbOptions){
+        dernier = sel.value; nbOptions = n;
+        rendreBouton(); rendreListe();
+      }
+    }
+    function basculer(e){
+      if(e) e.stopPropagation();
+      var ouvrir = !wrap.classList.contains("open");
+      fermerTout(wrap);
+      if(ouvrir){ sync(true); wrap.classList.add("open"); } else wrap.classList.remove("open");
+    }
+    btn.addEventListener("click", basculer);
+    btn.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); basculer(); }
+      else if(e.key === "Escape"){ wrap.classList.remove("open"); }
+    });
+    list.addEventListener("click", function(e){ e.stopPropagation(); });
+    if(window.MutationObserver) new MutationObserver(function(){ sync(true); }).observe(sel, {childList: true});
+    setInterval(function(){ sync(false); }, 400);
+    tous.push({wrap: wrap});
+    sync(true);
+  }
+  document.addEventListener("click", function(){ fermerTout(null); });
+  function init(){ monter("crypto-achat"); monter("crypto-vente"); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
