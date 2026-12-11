@@ -52,6 +52,17 @@
 #profil-section .numero-item,#profil-section .adresse-item{background:var(--primary);border:none;border-radius:20px}
 #profil-section .info-message{background:rgba(255,255,255,.05);border-radius:18px}
 </style>
+<style id="noel-style">
+#btn-confirmer-achat i,#btn-confirmer-vente i{font-size:1.5rem}
+.btn-noel{margin-top:10px;background:linear-gradient(135deg,#b91c1c,#166534);color:#fff}
+html.noel{--bg-dark:#081c12;--bg-card:#10301f;--primary:#143d28;--primary-light:#1b4d33;--accent:#dc2626;--accent-light:#fbbf24;--accent-dark:#991b1b;--gray-200:#173b29;--gray-300:#2a5a40;--text-secondary:#cfe3d6;--news-bg:#10301f;--news-border:#fbbf24;--neon-blue:#fbbf24;--neon-bg-card:#10301f;--neon-border:1px solid rgba(251,191,36,.35);--neon-shadow:0 8px 20px rgba(0,0,0,.35)}
+html.noel body header,html.noel .bottom-nav{background:#7f1d1df2!important;border-color:#fbbf24!important}
+html.noel .bottom-nav .nav-item.active,html.noel .bottom-nav .nav-item.active i{color:#fbbf24}
+html.noel #profil-section #profil-hero-card{background:linear-gradient(180deg,#991b1b 0%,#14532d 60%,#081c12 100%)}
+#neige-noel{display:none;position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.6;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 110px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#fff,transparent);background-size:180px 180px;animation:neigeNoel 8s linear infinite}
+html.noel #neige-noel{display:block}
+@keyframes neigeNoel{to{background-position:0 180px,0 180px,0 180px}}
+</style>
 </head>
 <body>
 <div id="loading-overlay" class="active">
@@ -250,6 +261,7 @@ onerror="this.parentElement.innerHTML='<i class=\'fas fa-bolt\' style=\'font-siz
 <i class="fas fa-calendar-plus"></i> Générer la date d'inscription
 </button>
 </div>
+<button type="button" class="btn btn-noel" id="btn-theme-noel" onclick="basculerThemeNoel()"><i class="fas fa-tree"></i> <span>Thème Noël</span></button>
 </div>
 <div id="email-verification-banner" class="email-verification-banner" style="display:none;">
 <i class="fas fa-exclamation-triangle"></i> Votre email n'est pas vérifié. Vous devez vérifier votre email pour accéder aux fonctionnalités.
@@ -752,7 +764,7 @@ function afficherTicketRecu(t){const c=document.getElementById("recu-content");i
 function chargerTicketRecu(n){if(!n||n.ticket||n.statut!=="confirme"||RECU_TIMER_TYPES.indexOf(n.type)===-1||typeof database>"u"||!n.id)return;const id=n.id;database.ref("donnees/demandes/"+id+"/ticket").once("value").then(s=>{const v=s.val();v&&recuDemandeCourantId===id&&(n.ticket=v,afficherTicketRecu(v))}).catch(()=>{})}
 function htmlEtapeTimelineRecu(statutEtape,titre,date,sous,icone,ligne,derniere){return'<div class="tl-etape tl-'+statutEtape+'">'+(derniere?"":'<span class="tl-ligne'+(ligne?" "+ligne:"")+'"></span>')+'<div class="tl-puce">'+(icone?'<i class="fas '+icone+'"></i>':"")+'</div><div class="tl-corps"><div class="tl-titre">'+titre+"</div>"+(date?'<div class="tl-date">'+date+"</div>":"")+(sous?'<div class="tl-sous">'+sous+"</div>":"")+"</div></div>"}
 function compteRecu(){const d=RECU_TIMER_DUREE_MS/1e3,r=d-Math.floor(Math.max(0,Date.now()-new Date(recuEtat.date))/1e3)%d,p=n=>String(n).padStart(2,"0");return p(Math.floor(r/60))+":"+p(r%60)}
-function rendreTimelineRecu(){const et=recuEtat,c=document.getElementById("recu-content");if(!et||!c)return;const st=et.statut,ok=st==="confirme",rej=st==="rejete";if(st!=="en_attente"&&!ok&&!rej)return;let box=document.getElementById("recu-timeline");if(!box){if(et.termine)return;box=document.createElement("div");box.id="recu-timeline";box.className="recu-timeline tl-entree";setTimeout(b=>b.classList.remove("tl-entree"),1e3,box);const m=c.querySelector(".receipt-amount-large");m?m.insertAdjacentElement("afterend",box):c.insertBefore(box,c.firstChild)}const vu=!!et.vue||ok||rej,fin=ok||rej?formaterDateTimelineRecu(et.fin||(et.fin=new Date().toISOString())):"";let h=htmlEtapeTimelineRecu("fait","Soumis",formaterDateTimelineRecu(et.date),"Demande reçue","fa-check",vu?"ok":"",!1);h+=htmlEtapeTimelineRecu(vu?"fait":"actuel","En cours d'examen","",(vu?rej?"Demande examinée":"Révision réussie":"En attente de révision")+(vu?"":'<br>Temps estimé : <b id="tl-compte">'+compteRecu()+"</b>"),vu?"fa-check":"fa-hourglass-half",rej?"ko":ok?"ok":"",!1);if(rej)h+=htmlEtapeTimelineRecu("erreur","Rejetée",fin,"Demande refusée par l'administrateur","fa-times","",!0);else h+=htmlEtapeTimelineRecu(ok?"fait":vu?"actuel":"attente","En cours","",ok?"Transfert terminé":"En attente de confirmation",ok?"fa-check":vu?"fa-hourglass-half":"",ok?"ok":"",!1)+htmlEtapeTimelineRecu(ok?"fait":"attente","Terminé",ok?fin:"","",ok?"fa-check":"","",!0);st==="en_attente"&&et.contact&&(h+='<a class="recu-timer-attente expire" id="recu-timer-attente" href="https://www.facebook.com/profile.php?id=100091581669686" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><i class="fas fa-headset"></i><span>Contacter l\'administrateur</span></a>');box.innerHTML=h;(ok||rej)&&!et.termine&&(et.termine=!0,recuFinTimeout=setTimeout(()=>{const b=document.getElementById("recu-timeline");b&&(b.classList.add("tl-sortie"),setTimeout(()=>{b.parentNode&&b.remove()},500))},6e3))}
+function rendreTimelineRecu(){const et=recuEtat,c=document.getElementById("recu-content");if(!et||!c)return;const st=et.statut,ok=st==="confirme",rej=st==="rejete";if(st!=="en_attente"&&!ok&&!rej)return;let box=document.getElementById("recu-timeline");if(!box){if(et.termine)return;box=document.createElement("div");box.id="recu-timeline";box.className="recu-timeline tl-entree";setTimeout(b=>b.classList.remove("tl-entree"),1e3,box);const m=c.querySelector(".receipt-amount-large");m?m.insertAdjacentElement("afterend",box):c.insertBefore(box,c.firstChild)}ok&&!et.delai&&(et.delai=!0,recuFinTimeout=setTimeout(()=>{recuEtat===et&&(et.pret=!0,rendreTimelineRecu())},5e3));const fini=ok&&!!et.pret,vu=!!et.vue||ok||rej,fin=fini||rej?formaterDateTimelineRecu(et.fin||(et.fin=new Date().toISOString())):"";let h=htmlEtapeTimelineRecu("fait","Soumis",formaterDateTimelineRecu(et.date),"Demande reçue","fa-check",vu?"ok":"",!1);h+=htmlEtapeTimelineRecu(vu?"fait":"actuel","En cours d'examen","",(vu?rej?"Demande examinée":"Révision réussie":"En attente de révision")+(vu?"":'<br>Temps estimé : <b id="tl-compte">'+compteRecu()+"</b>"),vu?"fa-check":"fa-hourglass-half",rej?"ko":ok?"ok":"",!1);if(rej)h+=htmlEtapeTimelineRecu("erreur","Rejetée",fin,"Demande refusée par l'administrateur","fa-times","",!0);else h+=htmlEtapeTimelineRecu(fini?"fait":vu?"actuel":"attente","En cours de traitement","",fini?"Transfert terminé":ok?"Traitement en cours...":"En attente de confirmation",fini?"fa-check":vu?"fa-hourglass-half":"",fini?"ok":"",!1)+htmlEtapeTimelineRecu(fini?"fait":"attente","Terminé",fini?fin:"","",fini?"fa-check":"","",!0);st==="en_attente"&&et.contact&&(h+='<a class="recu-timer-attente expire" id="recu-timer-attente" href="https://www.facebook.com/profile.php?id=100091581669686" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><i class="fas fa-headset"></i><span>Contacter l\'administrateur</span></a>');box.innerHTML=h;(fini||rej)&&!et.termine&&(et.termine=!0,recuFinTimeout=setTimeout(()=>{const b=document.getElementById("recu-timeline");b&&(b.classList.add("tl-sortie"),setTimeout(()=>{b.parentNode&&b.remove()},500))},6e3))}
 function arreterTimerRecu(){clearInterval(recuCompte),recuContactTimeout&&(clearTimeout(recuContactTimeout),recuContactTimeout=null),recuFinTimeout&&(clearTimeout(recuFinTimeout),recuFinTimeout=null),recuRefs.forEach(x=>{try{x.ref.off("value",x.cb)}catch{}}),recuRefs=[],recuEtat=null;const e=document.getElementById("recu-timeline");e&&e.remove();const t=document.getElementById("recu-timer-attente");t&&t.remove()}
 function afficherContactAdminRecu(){recuEtat&&(recuEtat.contact=!0,rendreTimelineRecu())}
 function ecouterDemandeRecu(e){try{if(typeof database>"u"||!e||!e.id)return;["statut","vue","ticket","dateConfirmation"].forEach(ch=>{const ref=database.ref("donnees/demandes/"+e.id+"/"+ch),cb=s=>{const et=recuEtat;if(!et||et.id!==e.id)return;const v=s.val();if(ch==="statut"){if(!v||v===et.statut)return;et.statut=v}else ch==="vue"?et.vue=v||null:ch==="ticket"?(et.ticket=v||null,afficherTicketRecu(v)):et.fin=v||et.fin;rendreTimelineRecu()};ref.on("value",cb,()=>{}),recuRefs.push({ref,cb})})}catch(t){console.warn("Écoute reçu:",t)}}
@@ -978,6 +990,12 @@ function fermerModalRecu(){arreterTimerRecu(),document.getElementById("modal-rec
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+</script>
+<div id="neige-noel" aria-hidden="true"></div>
+<script id="noel-script">
+function appliquerThemeNoel(actif){document.documentElement.classList.toggle("noel",actif);var t=document.querySelector("#btn-theme-noel span");t&&(t.textContent=actif?"Désactiver le thème Noël":"Thème Noël");var m=document.querySelector('meta[name="theme-color"]');m&&m.setAttribute("content",actif?"#7F1D1D":"#0A0F1F")}
+function basculerThemeNoel(){var a=!document.documentElement.classList.contains("noel");appliquerThemeNoel(a);try{localStorage.setItem("themeNoel",a?"1":"0")}catch(e){}}
+try{appliquerThemeNoel(localStorage.getItem("themeNoel")==="1")}catch(e){}
 </script>
 </body>
 </html>
