@@ -65,6 +65,25 @@ html.noel #neige-noel{display:block}
 .status-a_verifier{color:#fbbf24}
 @keyframes neigeNoel{to{background-position:0 180px,0 180px,0 180px}}
 </style>
+<style id="recu-bleu">
+html:not(.noel) #modal-recu .modal-content{background:linear-gradient(160deg,#001de3 0%,#000f8f 55%,#00064a 100%);border:1px solid rgba(255,255,255,.25)}
+html:not(.noel) #modal-recu .receipt-header,html:not(.noel) #modal-recu .rating-section{border-color:rgba(255,255,255,.25)}
+html:not(.noel) #modal-recu .receipt-amount-large{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+html:not(.noel) #modal-recu .receipt-details,html:not(.noel) #modal-recu .recu-timeline{background:rgba(0,6,74,.55);border-color:rgba(255,255,255,.2)}
+html:not(.noel) #modal-recu .receipt-details .detail-row{border-bottom-color:rgba(255,255,255,.18)}
+html:not(.noel) #modal-recu .receipt-details .detail-label,html:not(.noel) #modal-recu .tl-date,html:not(.noel) #modal-recu .tl-sous,html:not(.noel) #modal-recu .tl-attente .tl-titre,html:not(.noel) #modal-recu .amount+.description{color:#c7ceff}
+html:not(.noel) #modal-recu .recu-ticket-row .detail-label,html:not(.noel) #modal-recu .recu-ticket-row .detail-value,html:not(.noel) #modal-recu .tl-fait .tl-sous{color:#fff}
+html:not(.noel) #modal-recu .tl-puce{background:rgba(255,255,255,.2);color:#dfe3ff}
+html:not(.noel) #modal-recu .tl-fait .tl-puce{background:#fff;color:#001de3;box-shadow:0 0 6px rgba(255,255,255,.7),0 0 14px rgba(255,255,255,.35)}
+html:not(.noel) #modal-recu .tl-actuel .tl-puce{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+html:not(.noel) #modal-recu .tl-actuel .tl-puce::after{border-top-color:#fff;border-right-color:rgba(255,255,255,.4)}
+html:not(.noel) #modal-recu .tl-ligne{background:rgba(255,255,255,.25)}
+html:not(.noel) #modal-recu .tl-ligne.ok{background:linear-gradient(180deg,#fff,#8fa8ff,#fff) 0 0/100% 40px;box-shadow:0 0 6px rgba(255,255,255,.5)}
+html:not(.noel) #modal-recu .btn-receipt{background:#fff;color:#001de3}
+html:not(.noel) #modal-recu .btn-receipt.btn-receipt-contact{background:transparent;border:1px solid #fff;color:#fff}
+html:not(.noel) #modal-recu .rating-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+html:not(.noel) #modal-recu .badge-statut.attente_adresse{border-color:#fff;color:#fff}
+</style>
 </head>
 <body>
 <div id="loading-overlay" class="active">
