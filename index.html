@@ -52,19 +52,31 @@
 #profil-section .numero-item,#profil-section .adresse-item{background:var(--primary);border:none;border-radius:20px}
 #profil-section .info-message{background:rgba(255,255,255,.05);border-radius:18px}
 </style>
-<style id="noel-style">
+<style id="vip-style">
+.btn-vip{margin-top:10px;background:linear-gradient(135deg,#0b0906,#2a2112);color:#f3d88a;border:1px solid #c9a44c;font-weight:700;letter-spacing:.3px}
+html.vip{--bg-dark:#080705;--bg-card:#14110b;--primary:#1d180f;--primary-light:#272013;--accent:#d4af37;--accent-light:#f3d88a;--accent-dark:#a67c1e;--gray-200:#241e12;--gray-300:#3d3320;--text-secondary:#b9ad90;--news-bg:#14110b;--news-border:#d4af37;--neon-blue:#e8c766;--neon-blue-soft:#f3d88a;--neon-blue-glow:rgba(212,175,55,.35);--neon-bg-card:#14110b;--neon-border:1px solid rgba(212,175,55,.35);--neon-shadow:0 10px 30px rgba(0,0,0,.6);--shadow:0 14px 34px rgba(0,0,0,.6);--gold:linear-gradient(135deg,#8a6420 0%,#d4af37 30%,#fbeeb8 50%,#d4af37 70%,#8a6420 100%)}
+html.vip body{background:radial-gradient(120% 60% at 50% 0,#241c0c 0,#080705 70%) fixed}
+html.vip .app-header,html.vip .bottom-nav{background:#0b0906f2!important;border-color:#c9a44c80!important}
+html.vip .logo{background:var(--gold);-webkit-background-clip:text;background-clip:text}
+html.vip .card,html.vip .modal-content{background:linear-gradient(160deg,#1a160d,#100e09 60%);border:1px solid #c9a44c59;box-shadow:var(--shadow),inset 0 1px 0 #fbeeb826}
+html.vip .card-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;color:#f3d88a}
+html.vip .btn-primary,html.vip .btn-success,html.vip .btn-vip{background:var(--gold);color:#171104;border:0;box-shadow:0 6px 18px #d4af3740}
+html.vip .btn-primary i,html.vip .btn-success i,html.vip .btn-vip i{color:#171104}
+html.vip .bottom-nav .nav-item.active,html.vip .bottom-nav .nav-item.active i{color:#f3d88a}
+html.vip input:focus,html.vip select:focus,html.vip textarea:focus{border-color:#d4af37!important;box-shadow:0 0 0 3px #d4af3733}
+html.vip #support-header-btn button,html.vip .limite-info,html.vip .verif-email-popup-info{background:#d4af371a;border-color:#d4af3766}
+html.vip #support-header-btn button .support-dot.online{background:#e8c766;box-shadow:0 0 12px #d4af37b3}
+html.vip .feature-icon,html.vip .testimonial-avatar,html.vip .user-badge-bottom,html.vip .bonus-option-btn.active,html.vip .tl-actuel .tl-puce{background:var(--gold);color:#171104}
+html.vip #profil-section #profil-hero-card{background:linear-gradient(155deg,#3a2c0e 0%,#16120a 45%,#0b0906 100%);border:1px solid #d4af37;box-shadow:var(--shadow),inset 0 0 0 4px #0b0906,inset 0 0 0 5px #d4af3766}
+html.vip #profil-section #profil-hero-card>.card-title{font-family:"Cormorant Garamond",Georgia,serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.vip .profil-avatar .profil-avatar-ph,html.vip .profil-avatar img{border:2px solid #d4af37;box-shadow:0 0 0 4px #0b0906,0 0 0 5px #d4af3773,0 0 24px #d4af3759}
+html.vip .profil-avatar-cam{background:#d4af37;color:#171104;border-color:#0b0906}
+html.vip .profil-hero-name::after{content:"\265B  Membre VIP";display:table;margin-top:6px;padding:2px 12px;border-radius:20px;background:var(--gold);color:#171104;font-size:.75rem;font-weight:700}
 #btn-confirmer-achat i,#btn-confirmer-vente i{font-size:1.5rem}
-.btn-noel{margin-top:10px;background:linear-gradient(135deg,#b91c1c,#166534);color:#fff}
-html.noel{--bg-dark:#081c12;--bg-card:#10301f;--primary:#143d28;--primary-light:#1b4d33;--accent:#dc2626;--accent-light:#fbbf24;--accent-dark:#991b1b;--gray-200:#173b29;--gray-300:#2a5a40;--text-secondary:#cfe3d6;--news-bg:#10301f;--news-border:#fbbf24;--neon-blue:#fbbf24;--neon-bg-card:#10301f;--neon-border:1px solid rgba(251,191,36,.35);--neon-shadow:0 8px 20px rgba(0,0,0,.35)}
-html.noel .app-header,html.noel .bottom-nav{background:#7f1d1df2!important;border-color:#fbbf24!important}
-html.noel .bottom-nav .nav-item.active,html.noel .bottom-nav .nav-item.active i{color:#fbbf24}
-html.noel #profil-section #profil-hero-card{background:linear-gradient(180deg,#991b1b 0%,#14532d 60%,#081c12 100%)}
-#neige-noel{display:none;position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.6;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 110px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#fff,transparent);background-size:180px 180px;animation:neigeNoel 8s linear infinite}
-html.noel #neige-noel{display:block}
 .status-non_envoye{color:#f87171}
 .status-a_verifier{color:#fbbf24}
-@keyframes neigeNoel{to{background-position:0 180px,0 180px,0 180px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="loading-overlay" class="active">
@@ -263,7 +275,7 @@ onerror="this.parentElement.innerHTML='<i class=\'fas fa-bolt\' style=\'font-siz
 <i class="fas fa-calendar-plus"></i> Générer la date d'inscription
 </button>
 </div>
-<button type="button" class="btn btn-noel" id="btn-theme-noel" onclick="basculerThemeNoel()"><i class="fas fa-tree"></i> <span>Thème Noël</span></button>
+<button type="button" class="btn btn-vip" id="btn-theme-vip" onclick="basculerThemeVip()"><i class="fas fa-crown"></i> <span>Activer le thème VIP</span></button>
 </div>
 <div id="email-verification-banner" class="email-verification-banner" style="display:none;">
 <i class="fas fa-exclamation-triangle"></i> Votre email n'est pas vérifié. Vous devez vérifier votre email pour accéder aux fonctionnalités.
@@ -972,12 +984,11 @@ function fermerModalRecu(){arreterTimerRecu(),document.getElementById("modal-rec
   else init();
 })();
 </script>
-<div id="neige-noel" aria-hidden="true"></div>
-<script id="noel-script">
-function appliquerThemeNoel(actif){document.documentElement.classList.toggle("noel",actif);var t=document.querySelector("#btn-theme-noel span");t&&(t.textContent=actif?"Désactiver le thème Noël":"Thème Noël");var m=document.querySelector('meta[name="theme-color"]');m&&m.setAttribute("content",actif?"#7F1D1D":"#0A0F1F")}
+<script id="vip-script">
+function appliquerThemeVip(actif){document.documentElement.classList.toggle("vip",actif);var t=document.querySelector("#btn-theme-vip span");t&&(t.textContent=actif?"Désactiver le thème VIP":"Activer le thème VIP");var m=document.querySelector('meta[name="theme-color"]');m&&m.setAttribute("content",actif?"#0B0906":"#0A0F1F")}
 window.addEventListener("online",function(){reprendreEnvoisEnAttente(),forcerRenvoiDemandes()});
-function basculerThemeNoel(){var a=!document.documentElement.classList.contains("noel");appliquerThemeNoel(a);try{localStorage.setItem("themeNoel",a?"1":"0")}catch(e){}}
-try{appliquerThemeNoel(localStorage.getItem("themeNoel")==="1")}catch(e){}
+function basculerThemeVip(){var a=!document.documentElement.classList.contains("vip");appliquerThemeVip(a);try{localStorage.setItem("themeVip",a?"1":"0")}catch(e){}}
+try{appliquerThemeVip(localStorage.getItem("themeVip")==="1")}catch(e){}
 </script>
 </body>
 </html>
